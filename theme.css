@@ -440,13 +440,16 @@ body {
 	--code-border-width: 1px;
 }
 
-/* Tables: solid signal header with dark text, a thin frame, and only soft lines between rows. */
+/* Tables: solid header (yellow in dark mode, the accent colour in light mode), a thin frame, and
+   only soft lines between rows. */
 body {
-	--nc-table-frame: color-mix(in srgb, var(--nc-signal) 60%, var(--background-primary));
+	--nc-table-head: var(--nc-signal);
+	--nc-table-ink: var(--nc-ink);
+	--nc-table-frame: color-mix(in srgb, var(--nc-table-head) 60%, var(--background-primary));
 	--table-border-color: color-mix(in srgb, var(--interactive-accent) 14%, var(--background-modifier-border));
-	--table-header-color: var(--nc-ink);
-	--table-header-background: var(--nc-signal);
-	--table-header-background-hover: var(--nc-signal);
+	--table-header-color: var(--nc-table-ink);
+	--table-header-background: var(--nc-table-head);
+	--table-header-background-hover: var(--nc-table-head);
 	--table-row-background-hover: color-mix(in srgb, var(--interactive-accent) 7%, transparent);
 	--table-row-alt-background-hover: var(--table-row-background-hover);
 
@@ -457,7 +460,8 @@ body {
 }
 
 .theme-light {
-	--nc-table-frame: color-mix(in srgb, var(--nc-ink) 55%, var(--background-primary));
+	--nc-table-head: var(--nc-bar, var(--interactive-accent));
+	--nc-table-ink: #ffffff;
 }
 
 :is(.markdown-rendered, .cm-html-embed) table {
@@ -472,20 +476,25 @@ body {
 	border-bottom-color: var(--nc-table-frame);
 }
 
-/* Everything that can be inside a header cell has to be dark too, also while it is edited. */
+/* Also behind the cells: with some zoom levels, hairline gaps show between them. */
+:is(.markdown-rendered, .cm-html-embed) thead {
+	background-color: var(--nc-table-head);
+}
+
+/* Everything that can be inside a header cell takes its text colour, also while it is edited. */
 :is(.markdown-rendered, .cm-html-embed) thead tr > th {
-	--text-normal: var(--nc-ink);
-	--text-muted: var(--nc-ink);
-	--text-faint: color-mix(in srgb, var(--nc-ink) 70%, var(--nc-signal));
-	--caret-color: var(--nc-ink);
-	--link-color: var(--nc-ink);
-	--link-color-hover: var(--nc-ink);
-	--link-external-color: var(--nc-ink);
-	--link-external-color-hover: var(--nc-ink);
-	--link-unresolved-color: var(--nc-ink);
-	--tag-color: var(--nc-ink);
-	--tag-color-hover: var(--nc-ink);
-	--tag-background: color-mix(in srgb, var(--nc-ink) 14%, transparent);
+	--text-normal: var(--nc-table-ink);
+	--text-muted: var(--nc-table-ink);
+	--text-faint: color-mix(in srgb, var(--nc-table-ink) 70%, var(--nc-table-head));
+	--caret-color: var(--nc-table-ink);
+	--link-color: var(--nc-table-ink);
+	--link-color-hover: var(--nc-table-ink);
+	--link-external-color: var(--nc-table-ink);
+	--link-external-color-hover: var(--nc-table-ink);
+	--link-unresolved-color: var(--nc-table-ink);
+	--tag-color: var(--nc-table-ink);
+	--tag-color-hover: var(--nc-table-ink);
+	--tag-background: color-mix(in srgb, var(--nc-table-ink) 14%, transparent);
 	border-block-width: 0;
 }
 
