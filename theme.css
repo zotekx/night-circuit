@@ -40,7 +40,7 @@ settings:
 	--accent-s: 98%;
 	--accent-l: 51%;
 
-	--nc-signal: #fcee0a; /* solid fills: main buttons, markers */
+	--nc-signal: #fcee0a; /* solid fills: main buttons, switches, table headers */
 	--nc-ink: #121217; /* text on top of --nc-signal */
 
 	--color-base-00: #1a1b21;
@@ -128,8 +128,8 @@ settings:
 	--accent-s: 88%;
 	--accent-l: 35%;
 
-	--nc-signal: #fce300;
-	--nc-ink: #111217;
+	--nc-signal: var(--interactive-accent);
+	--nc-ink: #ffffff;
 
 	/* The note is paler than the panels, so long texts stay comfortable. */
 	--color-base-00: #e6e7ea;
@@ -167,7 +167,7 @@ settings:
 	--interactive-hover: #ffffff;
 	--interactive-accent: var(--color-accent);
 	--interactive-accent-hover: var(--color-accent-1);
-	--text-highlight-bg: rgba(252, 227, 0, 0.7);
+	--text-highlight-bg: color-mix(in srgb, var(--interactive-accent) 24%, transparent);
 	--background-modifier-border-focus: var(--color-accent);
 
 	--link-color: var(--color-cyan);
@@ -198,6 +198,7 @@ settings:
 	--interactive-normal: #ffffff;
 	--h1-color: var(--nc-line);
 	--nc-h2: var(--text-normal);
+	--nc-signal: var(--nc-bar);
 	--titlebar-background: var(--nc-bar);
 	--titlebar-background-focused: var(--nc-bar);
 	--titlebar-text-color: #ffffff;
@@ -307,8 +308,8 @@ button:is(.mod-destructive, .mod-warning):not(.clickable-icon) {
 	--nc-edge: var(--color-red);
 }
 
-/* Main button: two opposite corners cut, signal yellow with dark text in every palette, and a
-   darker lower edge. */
+/* Main button: two opposite corners cut, filled with the signal colour, and a darker lower
+   edge. */
 button.mod-cta:not(.mod-destructive, .mod-warning, .clickable-icon) {
 	--text-color: var(--nc-ink);
 	padding-inline: 20px;
@@ -322,11 +323,24 @@ button.mod-cta:not(.mod-destructive, .mod-warning, .clickable-icon) {
 
 /* Hover: the colours slip apart, like a badly tuned screen. */
 button.mod-cta:not(.mod-destructive, .mod-warning, .clickable-icon):hover {
-	background-color: color-mix(in srgb, var(--nc-signal) 80%, white);
+	background-color: color-mix(in srgb, var(--nc-signal) 85%, var(--nc-hover-tint));
 	box-shadow:
 		inset 0 -3px 0 color-mix(in srgb, var(--nc-signal) 72%, black),
 		-3px 0 0 var(--color-cyan),
-		3px 0 0 var(--color-red);
+		3px 0 0 var(--nc-offset);
+}
+
+.theme-dark {
+	--nc-off: var(--color-red);
+	--nc-hover-tint: white;
+	--nc-offset: var(--color-red);
+}
+
+/* Here the signal is already red or purple, so red cannot mean "off" or stand out next to it. */
+.theme-light {
+	--nc-off: var(--color-base-60);
+	--nc-hover-tint: black;
+	--nc-offset: var(--text-normal);
 }
 
 button:is(:not([class]), [class=""], .mod-cta, .mod-destructive, .mod-warning):not(.clickable-icon):focus-visible {
@@ -334,7 +348,7 @@ button:is(:not([class]), [class=""], .mod-cta, .mod-destructive, .mod-warning):n
 }
 
 /* Switches: a frame with the lower right corner cut, and a block that fills half of it.
-   Dim red when off, signal yellow when on. */
+   Signal colour when on. When off, dim red in dark mode and grey in light mode. */
 .checkbox-container {
 	--toggle-width: 44px;
 	--toggle-border-width: 3px;
@@ -346,11 +360,11 @@ button:is(:not([class]), [class=""], .mod-cta, .mod-destructive, .mod-warning):n
 	--toggle-s-thumb-height: 10px;
 	--toggle-background: var(--background-primary);
 	--toggle-background-enabled: var(--background-primary);
-	--toggle-thumb-color: color-mix(in srgb, var(--color-red) 55%, var(--background-primary));
+	--toggle-thumb-color: color-mix(in srgb, var(--nc-off) 55%, var(--background-primary));
 	--toggle-thumb-shadow: none;
 	/* Cut parallel to the frame: 0.586 (2 - √2) keeps the gap even along the diagonal. */
 	--toggle-thumb-radius: 0 0 max(0px, calc(var(--nc-cut-switch) - var(--toggle-border-width) * 0.586)) 0;
-	--nc-frame: color-mix(in srgb, var(--color-red) 70%, var(--background-primary));
+	--nc-frame: color-mix(in srgb, var(--nc-off) 70%, var(--background-primary));
 	border-radius: 0 0 var(--nc-cut-switch) 0;
 	box-shadow: inset 0 0 0 1px var(--nc-frame);
 }
@@ -360,16 +374,20 @@ button:is(:not([class]), [class=""], .mod-cta, .mod-destructive, .mod-warning):n
 	--nc-frame: var(--nc-signal);
 }
 
-/* Yellow alone is lost on the pale background, so the frame and the block get a dark outline. */
-.theme-light .checkbox-container.is-enabled {
-	--toggle-thumb-shadow: inset 0 0 0 1px var(--nc-ink);
-	--nc-frame: var(--nc-ink);
-}
-
 /* Second-level headings in colour, in notes only (plugins use h2 for their own titles). */
 .markdown-rendered,
 .markdown-source-view {
 	--h2-color: var(--nc-h2);
+}
+
+/* Outside notes, Obsidian leaves these two with the browser's own yellow and blue. */
+mark {
+	background-color: var(--text-highlight-bg);
+	color: inherit;
+}
+
+progress {
+	accent-color: var(--interactive-accent);
 }
 
 /* Tabs: flat, with a signal line on the active one. */
@@ -440,16 +458,13 @@ body {
 	--code-border-width: 1px;
 }
 
-/* Tables: solid header (yellow in dark mode, the accent colour in light mode), a thin frame, and
-   only soft lines between rows. */
+/* Tables: solid signal header, a thin frame, and only soft lines between rows. */
 body {
-	--nc-table-head: var(--nc-signal);
-	--nc-table-ink: var(--nc-ink);
-	--nc-table-frame: color-mix(in srgb, var(--nc-table-head) 60%, var(--background-primary));
+	--nc-table-frame: color-mix(in srgb, var(--nc-signal) 60%, var(--background-primary));
 	--table-border-color: color-mix(in srgb, var(--interactive-accent) 14%, var(--background-modifier-border));
-	--table-header-color: var(--nc-table-ink);
-	--table-header-background: var(--nc-table-head);
-	--table-header-background-hover: var(--nc-table-head);
+	--table-header-color: var(--nc-ink);
+	--table-header-background: var(--nc-signal);
+	--table-header-background-hover: var(--nc-signal);
 	--table-row-background-hover: color-mix(in srgb, var(--interactive-accent) 7%, transparent);
 	--table-row-alt-background-hover: var(--table-row-background-hover);
 
@@ -457,11 +472,6 @@ body {
 	--bases-table-header-color: var(--interactive-accent);
 	--bases-table-header-background: color-mix(in srgb, var(--interactive-accent) 9%, var(--background-primary));
 	--bases-table-header-weight: var(--font-semibold);
-}
-
-.theme-light {
-	--nc-table-head: var(--nc-bar, var(--interactive-accent));
-	--nc-table-ink: #ffffff;
 }
 
 :is(.markdown-rendered, .cm-html-embed) table {
@@ -478,23 +488,23 @@ body {
 
 /* Also behind the cells: with some zoom levels, hairline gaps show between them. */
 :is(.markdown-rendered, .cm-html-embed) thead {
-	background-color: var(--nc-table-head);
+	background-color: var(--nc-signal);
 }
 
 /* Everything that can be inside a header cell takes its text colour, also while it is edited. */
 :is(.markdown-rendered, .cm-html-embed) thead tr > th {
-	--text-normal: var(--nc-table-ink);
-	--text-muted: var(--nc-table-ink);
-	--text-faint: color-mix(in srgb, var(--nc-table-ink) 70%, var(--nc-table-head));
-	--caret-color: var(--nc-table-ink);
-	--link-color: var(--nc-table-ink);
-	--link-color-hover: var(--nc-table-ink);
-	--link-external-color: var(--nc-table-ink);
-	--link-external-color-hover: var(--nc-table-ink);
-	--link-unresolved-color: var(--nc-table-ink);
-	--tag-color: var(--nc-table-ink);
-	--tag-color-hover: var(--nc-table-ink);
-	--tag-background: color-mix(in srgb, var(--nc-table-ink) 14%, transparent);
+	--text-normal: var(--nc-ink);
+	--text-muted: var(--nc-ink);
+	--text-faint: color-mix(in srgb, var(--nc-ink) 70%, var(--nc-signal));
+	--caret-color: var(--nc-ink);
+	--link-color: var(--nc-ink);
+	--link-color-hover: var(--nc-ink);
+	--link-external-color: var(--nc-ink);
+	--link-external-color-hover: var(--nc-ink);
+	--link-unresolved-color: var(--nc-ink);
+	--tag-color: var(--nc-ink);
+	--tag-color-hover: var(--nc-ink);
+	--tag-background: color-mix(in srgb, var(--nc-ink) 14%, transparent);
 	border-block-width: 0;
 }
 
