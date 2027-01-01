@@ -8,11 +8,16 @@ calm area for reading and writing.
 - **Dark**: charcoal instead of pure black.
 - **Full contrast**: pure black. Turn it on with the
   [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin.
-- **Light**: pastel red, with dark red accents.
+- **Light**: concrete grey with red accents. Style Settings also offers a red and a purple version,
+  cold white with a solid coloured top bar.
 
 Style Settings is optional. It also lets you turn off the cut corners.
 
 ![Night Circuit in light mode](images/light.png)
+
+| Red | Purple |
+| --- | --- |
+| ![Red light palette](images/light-red.png) | ![Purple light palette](images/light-purple.png) |
 
 ## Recommended fonts
 

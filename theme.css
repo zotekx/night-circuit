@@ -1,4 +1,4 @@
-/* Night Circuit: a cyberpunk theme for Obsidian with dark, full contrast and light palettes.
+/* Night Circuit: a cyberpunk theme for Obsidian with dark, full contrast and light palettes (grey, red, purple).
 
    1. Palettes      colours only
    2. Shape         cut corners
@@ -14,6 +14,19 @@ settings:
     title: Full contrast
     description: Pure black backgrounds and brighter text in dark mode.
     type: class-toggle
+  - id: nc-light-palette
+    title: Light palette
+    description: Colours of the light mode.
+    type: class-select
+    allowEmpty: false
+    default: nc-light-grey
+    options:
+      - label: Grey
+        value: nc-light-grey
+      - label: Red
+        value: nc-light-red
+      - label: Purple
+        value: nc-light-purple
   - id: nc-plain-corners
     title: Plain corners
     description: Turn off the cut corners.
@@ -74,6 +87,7 @@ settings:
 	--link-external-color-hover: var(--color-yellow);
 	--link-unresolved-color: var(--color-cyan);
 	--h1-color: var(--color-yellow);
+	--nc-h2: var(--color-red);
 }
 
 /* On phones and tablets Obsidian sets its own blacks and greys again, so ours are repeated. */
@@ -89,7 +103,7 @@ settings:
 }
 
 .is-mobile.theme-light {
-	--color-base-100: #2a0f13;
+	--color-base-100: #111217;
 }
 
 /* Obsidian only has light and dark; this third palette is switched on with Style Settings. */
@@ -110,50 +124,50 @@ settings:
 }
 
 .theme-light {
-	--accent-h: 350;
-	--accent-s: 82%;
+	--accent-h: 352;
+	--accent-s: 88%;
 	--accent-l: 35%;
 
 	--nc-signal: #fce300;
-	--nc-ink: #24090d;
+	--nc-ink: #111217;
 
 	/* The note is paler than the panels, so long texts stay comfortable. */
-	--color-base-00: #f9e7e3;
-	--color-base-05: #f6e0db;
-	--color-base-10: #f3dad5;
-	--color-base-20: #efcdc7;
-	--color-base-25: #e8c0b9;
-	--color-base-30: #dfafa8;
-	--color-base-35: #cf958e;
-	--color-base-40: #b87570;
-	--color-base-50: #824647;
-	--color-base-60: #7c4243;
-	--color-base-70: #672f32;
-	--color-base-100: #2a0f13;
+	--color-base-00: #e6e7ea;
+	--color-base-05: #dfe0e4;
+	--color-base-10: #d8dade;
+	--color-base-20: #cbcdd3;
+	--color-base-25: #c1c4cb;
+	--color-base-30: #adb0b9;
+	--color-base-35: #9396a1;
+	--color-base-40: #747783;
+	--color-base-50: #50535e;
+	--color-base-60: #474a54;
+	--color-base-70: #363841;
+	--color-base-100: #111217;
 
-	--color-red: #b3152c;
-	--color-red-rgb: 179, 21, 44;
-	--color-orange: #963c00;
-	--color-orange-rgb: 150, 60, 0;
-	--color-yellow: #735000;
-	--color-yellow-rgb: 115, 80, 0;
-	--color-green: #16613a;
-	--color-green-rgb: 22, 97, 58;
-	--color-cyan: #005f69;
-	--color-cyan-rgb: 0, 95, 105;
-	--color-blue: #1c4f9c;
-	--color-blue-rgb: 28, 79, 156;
-	--color-purple: #6637a0;
-	--color-purple-rgb: 102, 55, 160;
-	--color-pink: #9c1f60;
-	--color-pink-rgb: 156, 31, 96;
+	--color-red: #a60c24;
+	--color-red-rgb: 166, 12, 36;
+	--color-orange: #8a3500;
+	--color-orange-rgb: 138, 53, 0;
+	--color-yellow: #6b4a00;
+	--color-yellow-rgb: 107, 74, 0;
+	--color-green: #14572f;
+	--color-green-rgb: 20, 87, 47;
+	--color-cyan: #005a66;
+	--color-cyan-rgb: 0, 90, 102;
+	--color-blue: #1a4790;
+	--color-blue-rgb: 26, 71, 144;
+	--color-purple: #5b2f94;
+	--color-purple-rgb: 91, 47, 148;
+	--color-pink: #8f1a57;
+	--color-pink-rgb: 143, 26, 87;
 
-	--background-modifier-form-field: #fdf3f1;
-	--interactive-normal: #fdf3f1;
+	--background-modifier-form-field: #f2f3f5;
+	--interactive-normal: #f2f3f5;
 	--interactive-hover: #ffffff;
 	--interactive-accent: var(--color-accent);
 	--interactive-accent-hover: var(--color-accent-1);
-	--text-highlight-bg: rgba(252, 227, 0, 0.6);
+	--text-highlight-bg: rgba(252, 227, 0, 0.7);
 	--background-modifier-border-focus: var(--color-accent);
 
 	--link-color: var(--color-cyan);
@@ -161,12 +175,59 @@ settings:
 	--link-external-color: var(--color-cyan);
 	--link-external-color-hover: var(--color-red);
 	--link-unresolved-color: var(--color-cyan);
-	--h1-color: var(--color-red);
+	--h1-color: var(--text-normal);
+	--nc-h2: var(--color-red);
+}
+
+/* Two more light palettes, chosen with Style Settings: cold white with a solid coloured top bar. */
+.theme-light:is(.nc-light-red, .nc-light-purple) {
+	--color-base-00: #f1f2f4;
+	--color-base-05: #ecedf0;
+	--color-base-10: #e8eaed;
+	--color-base-20: #dfe2e7;
+	--color-base-25: #d0d3d9;
+	--color-base-30: #b9bdc5;
+	--color-base-35: #979ca7;
+	--color-base-40: #757a86;
+	--color-base-50: #4d525d;
+	--color-base-60: #444954;
+	--color-base-70: #333741;
+	--color-base-100: #0f1116;
+
+	--background-modifier-form-field: #ffffff;
+	--interactive-normal: #ffffff;
+	--h1-color: var(--nc-line);
+	--nc-h2: var(--text-normal);
+	--titlebar-background: var(--nc-bar);
+	--titlebar-background-focused: var(--nc-bar);
+	--titlebar-text-color: #ffffff;
+	--titlebar-text-color-focused: #ffffff;
+}
+
+.theme-light.nc-light-red {
+	--nc-bar: #c8102e;
+	--accent-h: 355;
+	--accent-s: 84%;
+	--accent-l: 42%;
+	--color-red: #b3101f;
+	--color-red-rgb: 179, 16, 31;
+}
+
+.theme-light.nc-light-purple {
+	--nc-bar: #6b21c8;
+	--nc-line: var(--interactive-accent);
+	--accent-h: 267;
+	--accent-s: 72%;
+	--accent-l: 42%;
+	--link-color-hover: var(--interactive-accent);
+	--link-external-color-hover: var(--interactive-accent);
 }
 
 /* ── 2. Shape ────────────────────────────────────────────────────────── */
 
 body {
+	--nc-line: var(--color-red); /* quotes, scrollbars and the end of the title bar */
+
 	--radius-s: 2px;
 	--radius-m: 3px;
 	--radius-l: 4px;
@@ -305,9 +366,10 @@ button:is(:not([class]), [class=""], .mod-cta, .mod-destructive, .mod-warning):n
 	--nc-frame: var(--nc-ink);
 }
 
-/* Second-level headings in red, in notes only (plugins use h2 for their own titles). */
-.theme-dark :is(.markdown-rendered, .markdown-source-view) {
-	--h2-color: var(--color-red);
+/* Second-level headings in colour, in notes only (plugins use h2 for their own titles). */
+.markdown-rendered,
+.markdown-source-view {
+	--h2-color: var(--nc-h2);
 }
 
 /* Tabs: flat, with a signal line on the active one. */
@@ -331,6 +393,28 @@ body {
 	--nc-tab-line: var(--interactive-accent);
 }
 
+/* The coloured top bar of the red and purple light palettes: white text and icons on it. Phones
+   have no such bar, and the active tab keeps the colours of the note. */
+.theme-light:is(.nc-light-red, .nc-light-purple):not(.is-phone)
+	:is(.workspace-tabs.mod-top > .workspace-tab-header-container, .sidebar-toggle-button, .titlebar-button-container) {
+	--icon-color: #ffffff;
+	--icon-color-hover: #ffffff;
+	--icon-color-active: #ffffff;
+	--icon-color-focused: #ffffff;
+	--tab-text-color: #ffffff;
+	--tab-text-color-focused: #ffffff;
+	--tab-text-color-focused-highlighted: #ffffff;
+	--tab-divider-color: rgba(255, 255, 255, 0.4);
+	--background-modifier-hover: rgba(255, 255, 255, 0.2);
+	color: #ffffff;
+}
+
+.theme-light:is(.nc-light-red, .nc-light-purple) .mod-root .workspace-tab-header.is-active {
+	--icon-color: var(--text-muted);
+	--icon-color-hover: var(--text-normal);
+	--background-modifier-hover: rgba(0, 0, 0, 0.08);
+}
+
 /* File list: marker on the open file. */
 .tree-item-self.is-active {
 	box-shadow: inset 3px 0 0 var(--interactive-accent);
@@ -339,7 +423,7 @@ body {
 /* Note title: a short signal bar under it. */
 .inline-title {
 	padding-bottom: 0.3em;
-	background-image: linear-gradient(90deg, var(--interactive-accent) 0 48px, transparent 48px 54px, var(--color-red) 54px 66px, transparent 66px);
+	background-image: linear-gradient(90deg, var(--interactive-accent) 0 48px, transparent 48px 54px, var(--nc-line) 54px 66px, transparent 66px);
 	background-position: 0 100%;
 	background-repeat: no-repeat;
 	background-size: 100% 3px;
@@ -409,7 +493,7 @@ body {
 body {
 	--list-marker-color: var(--interactive-accent);
 	--list-bullet-radius: 0;
-	--blockquote-border-color: var(--color-red);
+	--blockquote-border-color: var(--nc-line);
 	--blockquote-border-thickness: 3px;
 	--blockquote-color: var(--text-muted);
 }
@@ -460,10 +544,10 @@ kbd {
 	border-radius: 2px;
 }
 
-/* Scrollbars: a thin red line. The area that can be grabbed stays wider than what is drawn. */
+/* Scrollbars: a thin coloured line. The area that can be grabbed stays wider than what is drawn. */
 body {
-	--scrollbar-thumb-bg: color-mix(in srgb, var(--color-red) 70%, transparent);
-	--scrollbar-active-thumb-bg: var(--color-red);
+	--scrollbar-thumb-bg: color-mix(in srgb, var(--nc-line) 70%, transparent);
+	--scrollbar-active-thumb-bg: var(--nc-line);
 }
 
 body.styled-scrollbars:not(.is-mobile) {
